@@ -32,7 +32,7 @@ def address_search(pipeout, search_for='12o'):
     count = 0
     start = timeit.default_timer()
 
-    os.write(pipeout, "Searching for %s (pid %s)" % (search_for, os.getpid()))
+    os.write(pipeout, bytes("Searching for %s (pid %s)" % (search_for, os.getpid()), 'utf-8'))
 
     while not search_for in address:
         privkey += 1
@@ -40,10 +40,11 @@ def address_search(pipeout, search_for='12o'):
         address = pubkey_to_address(pubkey_point)
         count += 1
         if not count % 1000:
-            os.write(pipeout, "Searched %d in %d seconds (pid %d)" % (count, timeit.default_timer()-start, os.getpid()))
+            os.write(pipeout, bytes("Searched %d in %d seconds (pid %d)" % (count, timeit.default_timer()-start, os.getpid()), 'utf-8'))
 
-    os.write(pipeout, "Found address %s" % address)
-    os.write(pipeout, "Private key HEX %s" % encode_privkey(privkey,'hex'))
+    os.write(pipeout, bytes("Found address %s" % address, 'utf-8'))
+    os.write(pipeout, bytes("Private key HEX %s" % encode_privkey(privkey, 'hex'), 'utf-8'))
+
 
 def main():
     # processors = multiprocessing.cpu_count()
